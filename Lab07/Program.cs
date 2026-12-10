@@ -44,6 +44,9 @@ class Program
                     break;
 
                 case 2:
+                    AddOrder(ids, brands, plates, works, dates,
+                        laborCosts, partsCosts, statuses,
+                        ref count, ref nextId, Capacity);
                     break;
 
                 case 3:
@@ -137,6 +140,63 @@ class Program
 
             Console.WriteLine("Введіть правильну дату.");
         }
+    }
+    static void AddOrder(
+        int[] ids,
+        string[] brands,
+        string[] plates,
+        string[] works,
+        DateTime[] dates,
+        decimal[] laborCosts,
+        decimal[] partsCosts,
+        string[] statuses,
+        ref int count,
+        ref int nextId,
+        int capacity)
+    {
+        if (count == capacity)
+        {
+            Console.WriteLine("Сховище заповнене.");
+            return;
+        }
+
+        string brand = ReadText("Марка автомобіля: ");
+        string plate = ReadText("Державний номер: ");
+        string work = ReadText("Вид робіт: ");
+        DateTime date = ReadDate("Дата приймання: ");
+        decimal labor = ReadDecimal("Вартість робіт: ", 0, 1000000);
+        decimal parts = ReadDecimal("Вартість запчастин: ", 0, 1000000);
+
+        Console.WriteLine("Статус:");
+        Console.WriteLine("1. В роботі");
+        Console.WriteLine("2. Виконано");
+
+        int statusChoice = ReadInt("Ваш вибір: ", 1, 2);
+
+        string status;
+
+        if (statusChoice == 1)
+        {
+            status = "В роботі";
+        }
+        else
+        {
+            status = "Виконано";
+        }
+
+        ids[count] = nextId;
+        brands[count] = brand;
+        plates[count] = plate;
+        works[count] = work;
+        dates[count] = date;
+        laborCosts[count] = labor;
+        partsCosts[count] = parts;
+        statuses[count] = status;
+
+        count++;
+        nextId++;
+
+        Console.WriteLine($"Замовлення №{ids[count - 1]} додано.");
     }
     static void ShowOrders(
         int[] ids,
