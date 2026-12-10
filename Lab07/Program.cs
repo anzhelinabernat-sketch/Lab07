@@ -83,6 +83,7 @@ class Program
                     break;
 
                 case 6:
+                    ShowStatistics(values, count);
                     break;
 
                 case 7:
@@ -223,6 +224,21 @@ class Program
             }
         }
     }
+    static void Statistics(double[] values, int count, out double sum, out double average)
+    {
+        sum = 0;
+        average = 0;
+
+        for (int i = 0; i < count; i++)
+        {
+            sum += values[i];
+        }
+
+        if (count > 0)
+        {
+            average = sum / count;
+        }
+    }
 
     static void Demonstration()
     {
@@ -232,10 +248,27 @@ class Program
         Console.WriteLine("До виклику методів:");
         Console.WriteLine("Значення int: " + price);
         Console.WriteLine("Елемент масиву: " + prices[0]);
-        
+
 
         Console.WriteLine("Після виклику методів:");
         Console.WriteLine("Значення int: " + price);
         Console.WriteLine("Елемент масиву: " + prices[0]);
+    }
+    static void ShowStatistics(double[] values, int count)
+    {
+        if (count == 0)
+        {
+            Console.WriteLine("Масив порожній. Статистику обчислити неможливо.");
+            return;
+        }
+
+        Statistics(values, count, out double sum, out double average);
+        FindMax(values, count, out double max, out int number);
+
+        Console.WriteLine("Кількість значень: " + count);
+        Console.WriteLine("Сума: " + sum);
+        Console.WriteLine("Середнє значення: " + average);
+        Console.WriteLine("Найбільше значення: " + max);
+        Console.WriteLine("Його номер: " + number);
     }
 }
