@@ -50,9 +50,17 @@ class Program
                     break;
 
                 case 3:
+                    FillOrders(ids, brands, plates, works, dates,
+                        laborCosts, partsCosts, statuses,
+                        ref count, ref nextId, Capacity);
                     break;
 
-                case 4: 
+                case 4:
+                    int month = ReadInt("Введіть номер місяця (1-12): ", 1, 12);
+                    int year = ReadInt("Введіть рік: ", 2000, 2100);
+
+                    ShowMonthlySummary(works, dates, laborCosts,
+                        count, month, year);
                     break;
 
                 case 0:
@@ -229,5 +237,157 @@ class Program
 
         Console.WriteLine();
         Console.WriteLine($"Кількість замовлень: {count}");
+    }
+    static void FillOrders(
+        int[] ids,
+        string[] brands,
+        string[] plates,
+        string[] works,
+        DateTime[] dates,
+        decimal[] laborCosts,
+        decimal[] partsCosts,
+        string[] statuses,
+        ref int count,
+        ref int nextId,
+        int capacity)
+    {
+        if (count + 6 > capacity)
+        {
+            Console.WriteLine("Недостатньо місця для записів.");
+            return;
+        }
+
+        string[] sampleBrands =
+        {
+            "Toyota",
+            "BMW",
+            "Volkswagen",
+            "Toyota",
+            "BMW",
+            "Volkswagen"
+        };
+
+        string[] samplePlates =
+        {
+            "AO1234BC",
+            "AO5678CD",
+            "AO9012EF",
+            "AO3456GH",
+            "AO7890JK",
+            "AO1122LM"
+        };
+
+        string[] sampleWorks =
+        {
+            "Заміна масла",
+            "Ремонт двигуна",
+            "Заміна гальм",
+            "Ремонт двигуна",
+            "Заміна масла",
+            "Заміна гальм"
+        };
+
+        DateTime[] sampleDates =
+        {
+            new DateTime(2026, 12, 1),
+            new DateTime(2026, 12, 3),
+            new DateTime(2026, 12, 5),
+            new DateTime(2026, 12, 8),
+            new DateTime(2026, 12, 10),
+            new DateTime(2026, 12, 12)
+        };
+
+        decimal[] sampleLabor =
+        {
+            500, 3000, 1200, 2500, 600, 1500
+        };
+
+        decimal[] sampleParts =
+        {
+            800, 4500, 2000, 3000, 900, 1800
+        };
+
+        string[] sampleStatuses =
+        {
+            "Виконано",
+            "В роботі",
+            "Виконано",
+            "В роботі",
+            "Виконано",
+            "Виконано"
+        };
+
+        for (int i = 0; i < 6; i++)
+        {
+            ids[count] = nextId;
+            brands[count] = sampleBrands[i];
+            plates[count] = samplePlates[i];
+            works[count] = sampleWorks[i];
+            dates[count] = sampleDates[i];
+            laborCosts[count] = sampleLabor[i];
+            partsCosts[count] = sampleParts[i];
+            statuses[count] = sampleStatuses[i];
+
+            count++;
+            nextId++;
+        }
+
+        Console.WriteLine("Додано 6 готових замовлень.");
+    }
+    static decimal CalculateMonthlyTotal(
+        string[] works,
+        DateTime[] dates,
+        decimal[] laborCosts,
+        int count,
+        string work,
+        int month,
+        int year)
+    {
+        decimal total = 0;
+
+        for (int i = 0; i < count; i++)
+        {
+            if (works[i] == work &&
+                dates[i].Month == month &&
+                dates[i].Year == year)
+            {
+                total += laborCosts[i];
+            }
+        }
+
+        return total;
+    }
+    static void ShowMonthlySummary(
+        string[] works,
+        DateTime[] dates,
+        decimal[] laborCosts,
+        int count,
+        int month,
+        int year)
+    {
+        if (count == 0)
+        {
+            Console.WriteLine("Замовлень поки немає.");
+            return;
+        }
+
+        string[] workTypes =
+        {
+            "Заміна масла",
+            "Ремонт двигуна",
+            "Заміна гальм"
+        };
+
+        Console.WriteLine($"Підсумок за {month}.{year}");
+        Console.WriteLine("Вид робіт\tСума");
+
+        for (int i = 0; i < workTypes.Length; i++)
+        {
+            decimal total = CalculateMonthlyTotal(
+                works, dates, laborCosts, count,
+                workTypes[i], month, year);
+
+            Console.WriteLine($"{workTypes[i]}\t{total}");
+        }
     }
 }
