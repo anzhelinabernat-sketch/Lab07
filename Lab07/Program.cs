@@ -80,6 +80,24 @@ class Program
                     break;
 
                 case 5:
+                    if (count == 0)
+                    {
+                        Console.WriteLine("Масив порожній.");
+                    }
+                    else
+                    {
+                        ShowValues(values, count);
+
+                        int index;
+
+                        Console.Write("Введіть номер елемента для видалення: ");
+                        while (!int.TryParse(Console.ReadLine(), out index))
+                        {
+                            Console.Write("Введіть ціле число: ");
+                        }
+
+                        RemoveAt(values, ref count, index - 1);
+                    }
                     break;
 
                 case 6:
@@ -239,6 +257,31 @@ class Program
             average = sum / count;
         }
     }
+    static void RemoveAt(double[] values, ref int count, int index)
+    {
+        if (index < 0 || index >= count)
+        {
+            Console.WriteLine("Неправильний номер.");
+            return;
+        }
+
+        for (int i = index; i < count - 1; i++)
+        {
+            values[i] = values[i + 1];
+        }
+
+        count--;
+
+        Console.WriteLine("Значення видалено.");
+    }
+    static void ChangeInt(int value)
+    {
+        value = value + 100;
+    }
+    static void ChangeArray(double[] values)
+    {
+        values[0] = values[0] + 100;
+    }
 
     static void Demonstration()
     {
@@ -249,6 +292,8 @@ class Program
         Console.WriteLine("Значення int: " + price);
         Console.WriteLine("Елемент масиву: " + prices[0]);
 
+        ChangeInt(price);
+        ChangeArray(prices);
 
         Console.WriteLine("Після виклику методів:");
         Console.WriteLine("Значення int: " + price);
