@@ -96,7 +96,7 @@ class Program
     }
     static void RunWorkloadTable()
     {
-        int rows = ReadInt("Введіть кількість місяців (1-12): ", 1, 12);
+        int rows = ReadInt("Введіть кількість місяців (1-12):  ", 1, 12);
         int cols = ReadInt("Введіть кількість видів робіт (1-3): ", 1, 3);
 
         ShowWorkloadTable(rows, cols);
