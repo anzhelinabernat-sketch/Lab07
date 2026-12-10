@@ -5,6 +5,7 @@ class Program
     {
         Console.OutputEncoding = System.Text.Encoding.UTF8;
         bool running = true;
+
         while (running)
         {
             Console.WriteLine("=== Автосервіс ===");
@@ -15,8 +16,11 @@ class Program
             Console.WriteLine("0 — Вихід");
             Console.WriteLine();
             Console.Write("Ваш вибір: ");
+
             string choice = Console.ReadLine() ?? "";
+
             Console.WriteLine();
+
             switch (choice)
             {
                 case "1":
@@ -30,6 +34,7 @@ class Program
                     break;
 
                 case "3":
+                    ShowWorkloadTable();
                     Pause();
                     break;
 
@@ -91,6 +96,90 @@ class Program
 
             Console.WriteLine($"{x,10:F2}{price,15:F2}");
         }
+    }
+    static void ShowWorkloadTable()
+    {
+        int rows;
+        int cols;
+
+        Console.WriteLine("=== ЗАВАНТАЖЕНІСТЬ АВТОСЕРВІСУ ===");
+        Console.WriteLine();
+
+        Console.Write("Введіть кількість місяців (1-12): ");
+
+        if (!int.TryParse(Console.ReadLine(), out rows) || rows <= 0 || rows > 12)
+        {
+            Console.WriteLine("Помилка! Кількість місяців має бути від 1 до 12.");
+            return;
+        }
+
+        Console.Write("Введіть кількість видів робіт (1-3): ");
+
+        if (!int.TryParse(Console.ReadLine(), out cols) || cols <= 0 || cols > 3)
+        {
+            Console.WriteLine("Помилка! Кількість видів робіт має бути від 1 до 3.");
+            return;
+        }
+
+        string[] months =
+        {
+            "Січень", "Лютий", "Березень", "Квітень",
+            "Травень", "Червень", "Липень", "Серпень",
+            "Вересень", "Жовтень", "Листопад", "Грудень"
+        };
+
+        string[] works =
+        {
+            "Заміна масла",
+            "Ремонт двигуна",
+            "Заміна гальм"
+        };
+
+        double[] columnTotals = new double[3];
+
+        double total = 0;
+
+        Console.WriteLine();
+        Console.WriteLine("Вартість робіт за місяцями (грн):");
+        Console.WriteLine();
+
+        Console.Write($"{ "Місяць",-15}");
+
+        for (int col = 0; col < cols; col++)
+        {
+            Console.Write($"{works[col],20}");
+        }
+
+        Console.WriteLine($"{ "Разом",15}");
+        for (int row = 0; row < rows; row++)
+        {
+            double rowTotal = 0;
+
+            Console.Write($"{months[row],-15}");
+            for (int col = 0; col < cols; col++)
+            {
+                double value = (row + 1) * (col + 1) * 250.50;
+
+                Console.Write($"{value,20:F2}");
+
+                rowTotal += value;
+                columnTotals[col] += value;
+            }
+
+            Console.WriteLine($"{rowTotal,15:F2}");
+
+            total += rowTotal;
+        }
+        Console.WriteLine();
+
+        Console.Write($"{ "Разом",-15}");
+
+        for (int col = 0; col < cols; col++)
+        {
+            Console.Write($"{columnTotals[col],20:F2}");
+        }
+
+        Console.WriteLine($"{total,15:F2}");
     }
     static void Pause()
     {
